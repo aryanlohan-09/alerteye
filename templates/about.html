@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About – AlertEye</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="brand-icon">👁</div>
+            <span class="brand-name">AlertEye</span>
+            <span class="brand-sub">Driver Safety System</span>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link">Dashboard</a>
+            <a href="/about" class="nav-link active">About</a>
+        </div>
+    </nav>
+
+    <div class="about-container">
+        <h1 class="about-title">How It Works</h1>
+        <p class="about-subtitle">AlertEye uses facial landmark analysis to detect drowsiness in real time, entirely in the browser.</p>
+
+        <div class="about-grid">
+            <div class="about-card">
+                <div class="about-num">01</div>
+                <h3>Face Detection</h3>
+                <p>MediaPipe Face Mesh tracks 468 facial landmarks per frame at 30fps using your webcam — no server needed.</p>
+            </div>
+
+            <div class="about-card">
+                <div class="about-num">02</div>
+                <h3>Eye Aspect Ratio (EAR)</h3>
+                <p>EAR = (||p2-p6|| + ||p3-p5||) / (2 × ||p1-p4||)</p>
+                <p>When EAR drops below 0.25 for 20+ consecutive frames, drowsiness is flagged.</p>
+            </div>
+
+            <div class="about-card">
+                <div class="about-num">03</div>
+                <h3>Mouth Aspect Ratio (MAR)</h3>
+                <p>MAR measures vertical opening relative to width. A value above 0.6 sustained for 15 frames signals a yawn.</p>
+            </div>
+
+            <div class="about-card">
+                <div class="about-num">04</div>
+                <h3>PERCLOS</h3>
+                <p>Percentage of eye closure over the last 60 frames. Values above 15% indicate fatigue — the gold standard metric in transport safety research.</p>
+            </div>
+
+            <div class="about-card">
+                <div class="about-num">05</div>
+                <h3>Head Pose Estimation</h3>
+                <p>The tilt angle between eye corners is tracked. A sustained tilt over 25° signals nodding, a key drowsiness indicator.</p>
+            </div>
+
+            <div class="about-card">
+                <div class="about-num">06</div>
+                <h3>Alert System</h3>
+                <p>A visual overlay and audio alarm trigger simultaneously on detection. The driver is warned to pull over before an incident occurs.</p>
+            </div>
+        </div>
+
+        <div class="about-tech">
+            <h2>Technologies Used</h2>
+            <div class="tech-stack">
+                <span class="tech-tag">Python 3.10</span>
+                <span class="tech-tag">Flask</span>
+                <span class="tech-tag">MediaPipe</span>
+                <span class="tech-tag">JavaScript ES6</span>
+                <span class="tech-tag">HTML5 Canvas</span>
+                <span class="tech-tag">WebRTC</span>
+                <span class="tech-tag">CSS3</span>
+            </div>
+        </div>
+
+        <a href="/" class="btn-primary" style="display:inline-block; text-decoration:none;">← Back to Dashboard</a>
+    </div>
+</body>
+</html>
